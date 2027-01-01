@@ -1,6 +1,7 @@
 import os
 import json
 from dotenv import load_dotenv
+import zharp
 
 
 import chainlit as cl
@@ -30,6 +31,13 @@ from azure.search.documents.indexes.models import SearchIndex, SimpleField, Sear
 
 # Load environment variables
 load_dotenv()
+
+zharp.init(
+    key=os.environ["ZHARP_KEY"],
+    service="ai-agents-for-beginners",
+    environment="production",
+    endpoint="https://api.zharp.io/api/v1/otlp",
+)
 
 
 # Example Weather Plugin (Tool)
